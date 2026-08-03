@@ -1,0 +1,201 @@
+/*
+ * Couverture 3D du livre, entièrement en CSS (aucune image bitmap).
+ * `.wrapper` est un container-query context : tous les éléments internes
+ * sont dimensionnés en unités `cqi` (% de la largeur du wrapper), ce qui
+ * permet au composant de rester parfaitement proportionné, du timbre-poste
+ * mobile jusqu'à la grande couverture du hero desktop.
+ */
+
+.wrapper {
+  /* La largeur réelle est fixée par le composant appelant (className). */
+  container-type: inline-size;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  perspective: 2200px;
+}
+
+.glow {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 150%;
+  height: 150%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(198, 166, 100, 0.16),
+    rgba(198, 166, 100, 0) 70%
+  );
+  z-index: 0;
+}
+
+.shadow {
+  position: absolute;
+  left: 50%;
+  bottom: -6%;
+  width: 88%;
+  height: 16%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(0, 0, 0, 0.55),
+    rgba(0, 0, 0, 0.22) 55%,
+    rgba(0, 0, 0, 0) 78%
+  );
+  filter: blur(6px);
+  z-index: 0;
+}
+
+.book {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  transform-style: preserve-3d;
+  transform: rotateX(8deg) rotateY(-28deg);
+  transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wrapper:hover .book {
+    transform: rotateX(6deg) rotateY(-20deg);
+  }
+}
+
+.face {
+  position: absolute;
+  backface-visibility: hidden;
+}
+
+.front {
+  inset: 0;
+  transform: translateZ(5.7cqi);
+  border-radius: 3px;
+  background:
+    radial-gradient(120% 90% at 15% 0%, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 45%),
+    linear-gradient(155deg, #202024 0%, #17171a 46%, #101012 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06) inset;
+  overflow: hidden;
+  padding: 9cqi 10cqi;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--ink);
+}
+
+.front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    rgba(255, 255, 255, 0.02) 18%,
+    rgba(255, 255, 255, 0) 32%
+  );
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-size: 3.3cqi;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.titleBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 3cqi;
+}
+
+.title {
+  font-size: 11.5cqi;
+  line-height: 0.98;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.title span {
+  display: block;
+}
+
+.rule {
+  width: 14cqi;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), rgba(198, 166, 100, 0));
+}
+
+.tagline {
+  font-size: 3.9cqi;
+  color: var(--ink-muted);
+  letter-spacing: 0.01em;
+  line-height: 1.5;
+  max-width: 92%;
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqi;
+  font-size: 2.7cqi;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  opacity: 0.85;
+}
+
+.monogram {
+  width: 5.3cqi;
+  height: 5.3cqi;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent);
+  font-size: 2.6cqi;
+  font-weight: 700;
+  flex: none;
+}
+
+.right {
+  width: 11.5cqi;
+  height: 100%;
+  right: 0;
+  top: 0;
+  transform-origin: right center;
+  transform: rotateY(90deg);
+  background: repeating-linear-gradient(
+    to bottom,
+    #eee7d8 0px,
+    #eee7d8 1px,
+    #d9d0bb 2px,
+    #d9d0bb 3px
+  );
+  box-shadow: inset 4px 0 6px rgba(0, 0, 0, 0.35);
+}
+
+.top {
+  width: 100%;
+  height: 11.5cqi;
+  left: 0;
+  top: 0;
+  transform-origin: top center;
+  transform: rotateX(90deg);
+  background: repeating-linear-gradient(
+    to right,
+    #ece4d4 0px,
+    #ece4d4 1px,
+    #d7cdb6 2px,
+    #d7cdb6 3px
+  );
+  box-shadow: inset 0 -4px 6px rgba(0, 0, 0, 0.3);
+}
